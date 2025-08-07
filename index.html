@@ -51,6 +51,10 @@
             font-weight: 400;
         }
         
+        ::selection{
+            background-color: var(--primary);
+            color:white;
+        }
         /* Sidebar - Left Side */
         .sidebar {
             width: var(--sidebar-width);
@@ -708,7 +712,68 @@
             box-shadow: 0 6px 20px rgba(230, 81, 0, 0.15);
             border-color: var(--accent);
         }
-        
+        .title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.title-container h1 {
+    margin-bottom: 10;
+    flex: 1;
+}
+
+.title-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    color: inherit;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn i {
+    font-size: 14px;
+}
+
+.pin-btn:hover {
+    color: #ff6b35;
+}
+
+.share-btn:hover {
+    color: #4dabf7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .title-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .title-actions {
+        margin-left: 0;
+        align-self: flex-end;
+    }
+}
+
         summary {
             cursor: pointer;
             outline: none;
@@ -2590,10 +2655,20 @@ details[open] {
 <main class="main-content">
     <button class="menu-toggle" aria-label="Toggle menu" style="display: none;">☰</button>
     
-    <section id="home">
+<section id="home">
+    <div class="title-container">
         <h1 class="animate-fade">EMPLOYEE RELATIONS</h1>
-        <p class="animate-fade delay-1">Building meaningful connections between our organization and its most valuable asset.</p>
-        
+        <div class="title-actions">
+            <button class="action-btn pin-btn" title="Pin this page" aria-label="Pin page">
+                <i class="fas fa-thumbtack"></i>
+            </button>
+            <button class="action-btn share-btn" title="Share this page" aria-label="Share page">
+                <i class="fas fa-share-alt"></i>
+            </button>
+        </div>
+    </div>
+    <p class="animate-fade delay-1">Building meaningful connections between our organization and its most valuable asset.</p>
+
         <!-- New Dual-Panel Search Section -->
         <div class="search-team-container animate-fade delay-2">
             <div class="search-section">
